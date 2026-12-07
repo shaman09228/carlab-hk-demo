@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Lab 潔淨工房｜黃大仙首間 360° 無接觸水鍍膜洗車屋</title>
+  <meta name="description" content="一對90後車癡男女主理。黃大仙鳴鳳街56號地下，$100 10分鐘無接觸自動洗車+水鍍膜護理，先到先洗毋須預約。另有歐洲2年玻璃鍍膜及車廂深層清潔。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Car Lab 潔淨工房 Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>CAR LAB</strong>
+          <span class="brand-zh" data-i18n="brand_sub">潔淨工房</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#simulator" data-i18n="nav_sim">互動實測</a>
+        <a href="#process" data-i18n="nav_process">5步無接觸</a>
+        <a href="#quote" data-i18n="nav_quote">即時報價</a>
+        <a href="#gallery" data-i18n="nav_gallery">實景作品</a>
+        <a href="#visit" data-i18n="nav_visit">地址時間</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">EN</button>
+        <a href="https://api.whatsapp.com/send?phone=85252933862" target="_blank" rel="noopener noreferrer" class="btn btn-yellow btn-sm" data-i18n="nav_wa">WhatsApp 查詢</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. FULL-BLEED BAY HERO -->
+    <section class="hero">
+      <div class="hero-media" id="heroMedia">
+        <img src="assets/photos/01-lambo-bay.jpg" alt="紫色 Lamborghini Huracán 停泊於 Car Lab 潔淨工房黃大仙無接觸洗車屋" class="hero-img" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="live-status" id="liveStatus" role="status" aria-live="polite">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">黃大仙鳴鳳街56號 · 先到先洗毋須預約</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n="hero_title">10分鐘無接觸水鍍膜，<br />零刷痕還原車漆光澤。</h1>
+
+        <p class="hero-lead" data-i18n="hero_lead">
+          一對90後車癡男女主理，黃大仙首間 360° 無接觸自動洗車屋。毋須預約、先到先洗，HK$100 即享高壓洗車連水鍍膜護理。
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#simulator" class="btn btn-yellow" data-i18n="hero_cta_try">親自試玩無接觸洗車</a>
+          <a href="#quote" class="btn btn-ghost" data-i18n="hero_cta_quote">即時計算報價</a>
+        </div>
+
+        <dl class="hero-specs">
+          <div>
+            <dt data-i18n="spec_price_lbl">無接觸水鍍膜洗車</dt>
+            <dd>HK$100</dd>
+          </div>
+          <div>
+            <dt data-i18n="spec_time_lbl">全自動標準流程</dt>
+            <dd data-i18n="spec_time_val">10 分鐘</dd>
+          </div>
+          <div>
+            <dt data-i18n="spec_height_lbl">自動洗車機限高</dt>
+            <dd>1.9m <span class="spec-note" data-i18n="spec_height_note">(更高提供全人手)</span></dd>
+          </div>
+          <div>
+            <dt data-i18n="spec_mode_lbl">到場方式</dt>
+            <dd data-i18n="spec_mode_val">先到先洗 · 毋須預約</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. SIGNATURE INTERACTIVE CANVAS: 360° TOUCHLESS WASH SIMULATOR -->
+    <section class="section section-dark simulator-section" id="simulator">
+      <div class="container">
+        <div class="section-head split-head">
+          <div>
+            <h2 class="section-title" data-i18n="sim_title">親自試噴：360° 無接觸水鍍膜實測</h2>
+            <p class="section-desc" data-i18n="sim_desc">
+              按住並拖動高壓噴頭掃過車身，即時感受 Car Lab 零接觸高壓去污與水鍍膜鏡面效果（採用實景 Porsche Taycan 洗車後相片）。
+            </p>
+          </div>
+
+          <div class="sim-controls">
+            <div class="sim-meter" aria-live="polite">
+              <span class="sim-meter-label" data-i18n="sim_progress_lbl">潔淨完成度</span>
+              <strong id="cleanPercent">0%</strong>
+            </div>
+            <button type="button" class="btn btn-outline-light btn-sm" id="beadTestBtn" data-i18n="sim_bead_btn">測試跣水珠效果</button>
+            <button type="button" class="btn btn-outline-light btn-sm" id="resetSimBtn" data-i18n="sim_reset_btn">重置污漬</button>
+          </div>
+        </div>
+
+        <div class="sim-stage" id="simStage">
+          <img src="assets/photos/03-taycan-bay.jpg" alt="Car Lab 潔淨工房實景：銀色 Porsche Taycan 完成無接觸洗車後鏡面反光" class="sim-base-img" id="simBaseImg" draggable="false" />
+          <canvas id="grimeCanvas" class="sim-canvas" aria-label="互動高壓洗車畫布，拖動以沖走車身污漬"></canvas>
+          <canvas id="fxCanvas" class="sim-fx-canvas" aria-hidden="true"></canvas>
+
+          <div class="sim-prompt" id="simPrompt">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2v6m0 0l-3-3m3 3l3-3M5 12h14M7 17h10M9 21h6"/>
+            </svg>
+            <span data-i18n="sim_drag_hint">按住拖動噴頭沖走車身灰塵與水漬</span>
+          </div>
+
+          <div class="sim-nozzle" id="simNozzle" aria-hidden="true">
+            <span class="nozzle-ring"></span>
+            <span class="nozzle-core">360°</span>
+          </div>
+
+          <div class="sim-complete-banner" id="simCompleteBanner" hidden>
+            <strong data-i18n="sim_done_title">全車潔淨完成 — 零接觸零花痕</strong>
+            <a href="#quote" class="btn btn-yellow btn-sm" data-i18n="sim_done_cta">預約 / 計算你的愛車價錢</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 5-STEP TOUCHLESS SEQUENCE (Real sequential process) -->
+    <section class="section section-dark process-section" id="process">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="proc_title">HK$100 十分鐘標準五步流程</h2>
+          <p class="section-desc" data-i18n="proc_desc">
+            全程不經傳統毛刷拍打，避免微細太陽紋；最後由兩位車癡店主親手收水，確保每部車乾爽出門口。
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-steps" role="tablist" aria-label="無接觸洗車五步流程">
+            <button type="button" class="step-item is-active" role="tab" aria-selected="true" data-step="0" data-img="assets/photos/06-touchless-arch.jpg" data-caption="360° 自動高壓噴臂率先沖走沙石泥塵，防止洗車過程刮花原裝車漆。">
+              <span class="step-num">01</span>
+              <span class="step-body">
+                <strong data-i18n="s1_t">高壓水槍沖走沙泥</strong>
+                <span data-i18n="s1_d">預洗帶走表面砂石，避免任何物理摩擦傷漆。</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-item" role="tab" aria-selected="false" data-step="1" data-img="assets/photos/02-macan-bay.jpg" data-caption="全車均勻噴灑無接觸水鍍膜清潔液，同時瓦解油膜並形成保護層。">
+              <span class="step-num">02</span>
+              <span class="step-body">
+                <strong data-i18n="s2_t">360° 無接觸水鍍膜泡</strong>
+                <span data-i18n="s2_d">均勻覆蓋車身縫隙，潔淨同時增添疏水光澤。</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-item" role="tab" aria-selected="false" data-step="2" data-img="assets/photos/04-glass-coating.jpg" data-caption="多角度高壓清水徹底過水，不留泡沫殘餘，即時展現跣水效果。">
+              <span class="step-num">03</span>
+              <span class="step-body">
+                <strong data-i18n="s3_t">高壓清水徹底沖洗</strong>
+                <span data-i18n="s3_d">360° 旋轉噴臂徹底沖走殘泡與污垢。</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-item" role="tab" aria-selected="false" data-step="3" data-img="assets/photos/03-taycan-bay.jpg" data-caption="車頂 4 組大風力風機吹走車身及倒後鏡縫隙積水。">
+              <span class="step-num">04</span>
+              <span class="step-body">
+                <strong data-i18n="s4_t">4 組大風力吹乾車身</strong>
+                <span data-i18n="s4_d">減少毛巾接觸次數，同時吹走門邊積水。</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-item" role="tab" aria-selected="false" data-step="4" data-img="assets/photos/01-lambo-bay.jpg" data-caption="店主親手以潔淨超細纖維毛巾仔細收水檢查，10 分鐘閃亮交車。">
+              <span class="step-num">05</span>
+              <span class="step-body">
+                <strong data-i18n="s5_t">店主親手細心收水</strong>
+                <span data-i18n="s5_d">檢查全車水漬與門邊位，零馬虎交車。</span>
+              </span>
+            </button>
+          </div>
+
+          <figure class="process-viewer">
+            <div class="process-frame">
+              <img src="assets/photos/06-touchless-arch.jpg" alt="Car Lab 360度自動高壓洗車拱門運作實景" id="processImg" />
+            </div>
+            <figcaption id="processCaption">
+              360° 自動高壓噴臂率先沖走沙石泥塵，防止洗車過程刮花原裝車漆。
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE QUOTE BUILDER & FULL MENU (ARCHITECTURAL LIGHT BAND) -->
+    <section class="section section-light quote-section" id="quote">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="quote_title">即時洗車與鍍膜報價器</h2>
+          <p class="section-desc" data-i18n="quote_desc">
+            揀選你的車型與需要項目，即時計算實價，一鍵生成 WhatsApp 查詢訊息直接發給老闆確認。
+          </p>
+        </div>
+
+        <div class="quote-layout">
+          <div class="quote-builder">
+            <!-- Step A: Vehicle Type -->
+            <div class="qb-group">
+              <h3 class="qb-heading" data-i18n="qb_vehicle">選擇車型與高度</h3>
+              <div class="vehicle-grid" id="vehicleGrid">
+                <button type="button" class="choice-card is-selected" data-vehicle="sedan5" data-base="100" data-vac="40" data-time="10">
+                  <strong data-i18n="v_5">5 座私家車</strong>
+                  <span>高度 ≤ 1.9m · 無接觸洗車 HK$100</span>
+                </button>
+                <button type="button" class="choice-card" data-vehicle="mpv7" data-base="100" data-vac="50" data-time="12">
+                  <strong data-i18n="v_7">7 座車 / 客貨車</strong>
+                  <span>高度 ≤ 1.9m · 無接觸洗車 HK$100</span>
+                </button>
+                <button type="button" class="choice-card" data-vehicle="tall" data-base="200" data-vac="50" data-time="30">
+                  <strong data-i18n="v_tall">高身車 (&gt; 1.9m)</strong>
+                  <span>全人手細心洗車 HK$200</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step B: Add-ons -->
+            <div class="qb-group">
+              <h3 class="qb-heading" data-i18n="qb_addons">加配日常護理（可多選）</h3>
+              <div class="addon-list" id="addonList">
+                <label class="addon-row">
+                  <input type="checkbox" value="hand_foam" data-name="人手捽泡" data-price="20" data-mins="5" data-cat="wash" />
+                  <span class="addon-info">
+                    <strong>人手捽泡</strong>
+                    <small>加強去除頑固昆蟲漬及油膜</small>
+                  </span>
+                  <span class="addon-price">+HK$20</span>
+                </label>
+
+                <label class="addon-row">
+                  <input type="checkbox" value="wheel_iron" data-name="呔軨除鐵粉清潔" data-price="40" data-mins="8" data-cat="wash" />
+                  <span class="addon-info">
+                    <strong>呔軨除鐵粉清潔</strong>
+                    <small>溶解煞車皮鐵粉與輪圈黑漬</small>
+                  </span>
+                  <span class="addon-price">+HK$40</span>
+                </label>
+
+                <label class="addon-row">
+                  <input type="checkbox" value="vacuum" data-name="車廂吸塵" data-price="40" data-mins="10" data-cat="wash" id="vacuumInput" />
+                  <span class="addon-info">
+                    <strong>車廂吸塵</strong>
+                    <small>座椅縫隙、地毯徹底吸塵</small>
+                  </span>
+                  <span class="addon-price" id="vacuumPriceLabel">+HK$40</span>
+                </label>
+
+                <label class="addon-row">
+                  <input type="checkbox" value="mats" data-name="清洗膠地墊" data-price="40" data-mins="5" data-cat="wash" />
+                  <span class="addon-info">
+                    <strong>清洗膠地墊</strong>
+                    <small>高壓沖洗連吹乾全套膠地墊</small>
+                  </span>
+                  <span class="addon-price">+HK$40</span>
+                </label>
+
+                <label class="addon-row">
+                  <input type="checkbox" value="basic_interior" data-name="內籠基本清潔" data-price="40" data-mins="10" data-cat="wash" />
+                  <span class="addon-info">
+                    <strong>內籠基本清潔</strong>
+                    <small>錶板、中控台及門邊清潔除塵</small>
+                  </span>
+                  <span class="addon-price">+HK$40</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step C: Glass Coating & Deep Clean -->
+            <div class="qb-group">
+              <h3 class="qb-heading" data-i18n="qb_specialty">專業玻璃鍍膜 &amp; 車廂深層殺菌</h3>
+              <div class="addon-list" id="specialtyList">
+                <label class="addon-row">
+                  <input type="checkbox" value="glass_eu_front" data-name="歐洲製2年超強跣水頭玻璃鍍膜(送側鏡)" data-price="400" data-mins="35" data-cat="specialty" />
+                  <span class="addon-info">
+                    <strong>歐洲製 2 年超強跣水頭玻璃鍍膜（送側鏡）</strong>
+                    <small>先到先做 · 大雨行車視野清晰，免受雨刷跳動困擾</small>
+                  </span>
+                  <span class="addon-price">HK$400起</span>
+                </label>
+
+                <label class="addon-row">
+                  <input type="checkbox" value="glass_eu_full" data-name="歐洲製2年全車玻璃鍍膜套餐" data-price="780" data-mins="60" data-cat="specialty" />
+                  <span class="addon-info">
+                    <strong>歐洲製 2 年全車玻璃鍍膜（包側鏡、倒車鏡頭）</strong>
+                    <small>需預約 · 全車玻璃長效疏水防油膜</small>
+                  </span>
+                  <span class="addon-price">HK$780起</span>
+                </label>
+
+                <label class="addon-row">
+                  <input type="checkbox" value="ozone" data-name="銀離子消毒殺菌及臭氧淨化車廂" data-price="480" data-mins="40" data-cat="specialty" />
+                  <span class="addon-info">
+                    <strong>銀離子消毒殺菌 ＋ 臭氧淨化車廂</strong>
+                    <small>針對煙味、冷氣噏味及寵物氣味</small>
+                  </span>
+                  <span class="addon-price">HK$480</span>
+                </label>
+
+                <label class="addon-row">
+                  <input type="checkbox" value="deep_clean" data-name="內籠深層清潔護理套餐" data-price="1380" data-mins="180" data-cat="specialty" />
+                  <span class="addon-info">
+                    <strong>內籠深層清潔護理套餐</strong>
+                    <small>高溫蒸氣殺菌、深層抽洗地毯及寵物毛髮清理</small>
+                  </span>
+                  <span class="addon-price">HK$1,380起</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Car Club Toggle -->
+            <label class="club-toggle">
+              <input type="checkbox" id="carClubToggle" />
+              <span>
+                <strong>我是車會會員（歡迎車會合作）</strong>
+                <small>單次洗車即減 HK$20 · 玻璃鍍膜及深層清潔享 9 折優惠</small>
+              </span>
+            </label>
+          </div>
+
+          <!-- Sticky Live Summary Card -->
+          <aside class="quote-summary" aria-label="報價摘要">
+            <div class="summary-top">
+              <span class="summary-label" data-i18n="sum_label">預計總額</span>
+              <div class="summary-price" id="totalPrice">HK$100</div>
+              <div class="summary-meta">
+                <span>預計需時：<strong id="estTime">約 10 分鐘</strong></span>
+                <span id="clubBadge" class="club-badge" hidden>已套用車會會員折扣</span>
+              </div>
+            </div>
+
+            <ul class="summary-items" id="summaryItems">
+              <li><span>5 座私家車 · 無接觸水鍍膜洗車</span><span>HK$100</span></li>
+            </ul>
+
+            <a href="https://api.whatsapp.com/send?phone=85252933862" target="_blank" rel="noopener noreferrer" class="btn btn-yellow btn-full" id="waQuoteBtn">
+              WhatsApp 傳送此報價給老闆
+            </a>
+
+            <div class="package-callout">
+              <strong>常客洗車套票更抵：</strong>
+              <ul>
+                <li>13 次無接觸洗車套票 <span>HK$1,100</span></li>
+                <li>26 次無接觸洗車套票 <span>HK$2,100</span></li>
+                <li>1 個月任洗通行證 <span>HK$1,300</span></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. REAL WORKSHOP GALLERY & FOUNDERS STORY -->
+    <section class="section section-dark gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-head split-head">
+          <div>
+            <h2 class="section-title" data-i18n="gal_title">黃大仙洗車屋實景記錄</h2>
+            <p class="section-desc" data-i18n="gal_desc">
+              全部相片均於鳴鳳街 56 號 Car Lab 潔淨工房實拍，由日常代步車到超跑同樣細心對待。
+            </p>
+          </div>
+          <a href="https://www.instagram.com/carlab_hongkong/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">
+            追蹤 @carlab_hongkong
+          </a>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gal-card gal-wide">
+            <img src="assets/photos/02-macan-bay.jpg" alt="啞灰 Porsche Macan 於 Car Lab 黃色洗車屋完成清潔" loading="lazy" />
+            <figcaption><strong>Porsche Macan</strong><span>啞面車漆無接觸水鍍膜護理</span></figcaption>
+          </figure>
+
+          <figure class="gal-card">
+            <img src="assets/photos/05-interior-ba.jpg" alt="車廂地毯深層吸塵去寵物毛髮前後對比" loading="lazy" />
+            <figcaption><strong>車廂深層清理前後對比</strong><span>頑固寵物毛髮徹底吸淨</span></figcaption>
+          </figure>
+
+          <figure class="gal-card">
+            <img src="assets/photos/09-water-beading.jpg" alt="玻璃鍍膜7個月後依然超強跣水實測" loading="lazy" />
+            <figcaption><strong>歐洲玻璃鍍膜 7 個月實測</strong><span>長效超強跣水珠</span></figcaption>
+          </figure>
+
+          <figure class="gal-card">
+            <img src="assets/photos/08-suv-bay.jpg" alt="變色龍紫藍 SUV 於 Car Lab 洗車屋實景" loading="lazy" />
+            <figcaption><strong>特別車色保護</strong><span>零毛刷接觸不怕刮花貼膜</span></figcaption>
+          </figure>
+
+          <figure class="gal-card gal-wide gal-story">
+            <img src="assets/photos/07-founders-tv.jpg" alt="Car Lab 潔淨工房兩位90後車癡主理人於店內接受訪問" loading="lazy" />
+            <figcaption>
+              <strong>一對 90 後車癡男女主理 · 獲媒體專訪</strong>
+              <span>因為自己愛車，所以連每一條水痕、每一格地毯都當成自己架車咁打理。</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LOCATION, HOURS & PAYMENT -->
+    <section class="section section-light visit-section" id="visit">
+      <div class="container visit-grid">
+        <div>
+          <h2 class="section-title" data-i18n="visit_title">隨時揸車過嚟，先到先洗</h2>
+          <p class="section-desc">
+            位於九龍黃大仙竹園鳴鳳街地舖，出入方便。洗車毋須預約；玻璃鍍膜及深層清潔建議先 WhatsApp 聯絡。
+          </p>
+
+          <dl class="visit-details">
+            <div>
+              <dt>地址</dt>
+              <dd>九龍黃大仙鳴鳳街 56 號地下<br /><small>56 Ming Fung Street, Wong Tai Sin, Kowloon</small></dd>
+            </div>
+            <div>
+              <dt>WhatsApp / 電話</dt>
+              <dd><a href="https://api.whatsapp.com/send?phone=85252933862" target="_blank" rel="noopener noreferrer">+852 5293 3862</a></dd>
+            </div>
+            <div>
+              <dt>營業時間</dt>
+              <dd>
+                星期二至六：10:00 – 20:30<br />
+                星期日及公眾假期：10:00 – 19:00<br />
+                <small>（營業時間半小時前截單｜逢星期一休息）</small>
+              </dd>
+            </div>
+            <div>
+              <dt>接受付款方式</dt>
+              <dd class="pay-tags">
+                <span>現金</span><span>八達通</span><span>PayMe</span><span>FPS 轉數快</span><span>AlipayHK</span><span>WeChat Pay</span>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="visit-actions">
+            <a href="https://www.google.com/maps/search/?api=1&query=Car+Lab+潔淨工房+黃大仙鳴鳳街56號" target="_blank" rel="noopener noreferrer" class="btn btn-dark">打開 Google Maps 導航</a>
+            <a href="https://api.whatsapp.com/send?phone=85252933862" target="_blank" rel="noopener noreferrer" class="btn btn-yellow">WhatsApp 問即時排隊情況</a>
+          </div>
+        </div>
+
+        <div class="visit-map-card">
+          <iframe
+            title="Car Lab 潔淨工房 地圖位置 — 黃大仙鳴鳳街56號"
+            src="https://www.google.com/maps?q=56+Ming+Fung+Street,+Wong+Tai+Sin,+Hong+Kong&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>CAR LAB 潔淨工房</strong>
+        <p>九龍黃大仙鳴鳳街 56 號地下 · @carlab_hongkong</p>
+      </div>
+      <p class="footer-credit">Interactive Concept Demo crafted by <a href="https://klwstudio.co" target="_blank" rel="noopener noreferrer">KLW Studio</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
